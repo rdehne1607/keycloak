@@ -1,0 +1,11 @@
+dn: dc=example,dc=test
+objectClass: domain
+dc: example
+
+dn: uid=alice,dc=example,dc=test
+objectClass: inetOrgPerson
+uid: alice
+cn: Alice Smith
+sn: Smith
+givenName: Alice
+mail: alice@example.test

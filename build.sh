@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the three-provider Keycloak distribution in an isolated context.
+# Build the four-provider Keycloak distribution in an isolated context.
 set -euo pipefail
 cd "$(dirname "$0")"
 work=$(mktemp -d)
@@ -20,6 +20,7 @@ download https://github.com/privacyidea/keycloak-provider/releases/download/v1.8
     keycloak-provider.jar a825dac9bfecab6021f36eaf5482b1c7f429e8e319b9d40f63491795b7382ba6
 download https://github.com/sventorben/keycloak-home-idp-discovery/releases/download/v26.2.2/keycloak-home-idp-discovery.jar \
     keycloak-home-idp-discovery.jar c7f762ff5739443bf9d0862821b6b86328ef3cc02f5131ba93a65662215e4151
-image=${1:-homelab-keycloak:26.8.3-1}
+bash bulk/build.sh "$work/providers/homelab-bulk-groups.jar"
+image=${1:-homelab-keycloak:26.8.3-2}
 docker build -f Dockerfile -t "$image" "$work/providers"
 ./test.sh "$image"
